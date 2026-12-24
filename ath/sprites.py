@@ -37,15 +37,17 @@ def pose(sp,disque,T=160,part=.70,pixel=True):
 SP={k:objet(trouve(v)) for k,v in S.items()}; SP['sac']=sac()
 for k in('Malediction','Interruption','Mesaventure'):
     im=Image.open(H+k+'.png').convert('RGBA'); SP[k.lower()]=im.crop(im.getbbox())
-B='#F4F4F7'
-for k,v in SP.items(): pose(v,B,pixel=k!='sac',part=.66 if k in('sac','corde','epee','lettre') else .62).save(ICI+f'sp_{k}.png')
-de=Image.open(ICI+'de_5.png').convert('RGBA'); pose(de.rotate(-12,expand=True,resample=Image.BICUBIC),'#EE4B4B',pixel=False,part=.68).save(ICI+'sp_de.png')
+B=None # sans fond (Habib, 24/12)
+for k,v in SP.items(): pose(v,B,pixel=k!='sac',part=.9).save(ICI+f'sp_{k}.png')
+de=Image.open(ICI+'de_5.png').convert('RGBA'); pose(de.rotate(-12,expand=True,resample=Image.BICUBIC),B,pixel=False,part=.86).save(ICI+'sp_de.png')
 j=Image.open(H+'jeton_echange.png').convert('RGBA'); j=j.crop(j.getbbox()); pose(j,B,pixel=False,part=.8).save(ICI+'sp_echange.png')
-# pioche : deux cartes et une Ball
-c=Image.new('RGBA',(200,200)); 
-for ang,dx in((14,-22),(-8,22)):
-    k=Image.new('RGBA',(200,200)); d=ImageDraw.Draw(k); d.rounded_rectangle((50,30,150,170),14,fill='#26262B'); d.rounded_rectangle((57,37,143,163),9,fill='#fff'); k=k.rotate(ang,resample=Image.BICUBIC)
-    c.alpha_composite(Image.fromarray(__import__('numpy').roll(__import__('numpy').array(k),dx,1)))
-ba=SP['ball'].resize((SP['ball'].width*8,SP['ball'].height*8),0).resize((74,74),Image.LANCZOS); c.alpha_composite(ba,(84,63)); pose(c.crop(c.getbbox()),'#F4F4F7',pixel=False,part=.72).save(ICI+'sp_pioche.png')
 # grands ronds de l'Inventaire
 for n,(k,col) in dict(pokemon=('ball','#EE4B4B'),objets=('sac','#3DB86B'),incident=('malediction','#8C62D8'),rares=('masterball','#F5B51B')).items(): pose(SP[k],col,T=240,part=.6,pixel=k!='sac').save(ICI+f'spi_{n}.png')
+# Pokémon : les sprites de Habib (dépôt pokemon-TTS-sprites, copiés en <numéro>.png dans argv[3]) ; ceux qui manquent
+# viennent de la même série (pokesprite, 7e génération, dessins identiques).
+import json
+D={int(v['idx']):v['slug']['eng'] for v in json.load(open(sys.argv[1]+'/data/pokemon.json')).values() if int(v['idx'])<152}
+for n in range(1,152):
+    p=f'{sys.argv[3]}/{n}.png'; p=p if os.path.exists(p) else f'{sys.argv[1]}/pokemon-gen7x/regular/{D[n]}.png'
+    im=Image.open(p).convert('RGBA'); im=im.crop(im.getbbox()); c=Image.new('RGBA',(36,36)); c.alpha_composite(im.crop((0,0,36,36)),((36-min(36,im.width))//2,(36-min(36,im.height))//2)); c.resize((144,144),0).save(ICI+f'pk_{n}.png')
+    if max(im.size)>36: print(n,im.size)
