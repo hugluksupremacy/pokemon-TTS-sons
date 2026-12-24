@@ -41,6 +41,10 @@ for(const x of['pioche_b','feu_r','badge_p','impact_r','courir_b','sacados_v','m
 for(const n of['pioche','ball','feu','fuite','retour','eclair','bulle','passer','sac','badge','shop'])L['icp_'+n]=[52,52,surPilule(n,52)];
 L.lg_engrenage=[48,48,svg(48,48,`<g transform="translate(9 8)scale(1.25)" fill="#fff">${I.gear('#7A869C')}</g>`)];
 L.lg_pointe=[16,28,svg(16,28,'<path d="M0 2L14 14L0 26Z" fill="#1B1B1E"/><path d="M1 1.500L14.500 14L1 26.500" fill="none" stroke="#3A3A3F" stroke-width="1.800"/>')];
+// bannieres : bandeau a rayures (teinte par le jeu), lisere blanc compris, Pokeball en filigrane
+L.lg_ban=[1920,260,svg(1920,260,'<defs><pattern id="p" width="140" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="140" height="140" fill="#fff"/><rect width="70" height="140" fill="#e9e9e9"/></pattern></defs><rect width="1920" height="260" fill="url(#p)"/>')];
+L.lg_ban_ball=[520,244,svg(520,244,`<g transform="translate(0 -138) scale(21.667)" fill="#fff" fill-opacity=".17"><path d="M3 10.900A9 9 0 0 1 21 10.900H16.600A4.700 4.700 0 0 0 7.400 10.900ZM3 13.100A9 9 0 0 0 21 13.100H16.600A4.700 4.700 0 0 1 7.400 13.100Z"/><circle cx="12" cy="12" r="2.800"/></g>`)];
+for(const l of[280,400,520,680,840,1000])for(const h of[50,88])L[`lg_pil_${l}x${h}`]=[l,h,svg(l,h,`<rect width="${l}" height="${h}" rx="25" fill="#fff"/>`)];
 L.lg_rond=[120,120,svg(120,120,'<circle cx="60" cy="60" r="59.500" fill="#fff"/>')];
 L.lg_anneau=[140,140,svg(140,140,'<circle cx="70" cy="70" r="65" fill="none" stroke="#fff" stroke-width="7"/>')];
 L.lg_cadre_carte=[340,509,svg(340,509,'<rect width="340" height="509" rx="20" fill="#fff"/>')];
