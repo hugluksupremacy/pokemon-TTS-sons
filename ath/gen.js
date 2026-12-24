@@ -38,5 +38,16 @@ L.lg_carte_dresseur=[300,450,svg(300,450,'<rect width="300" height="450" rx="34"
 L.lg_bandeau_dresseur=[300,64,svg(300,64,'<rect width="300" height="64" fill="#fff"/>')];
 L.lg_jauge=[600,40,svg(600,40,'<rect width="600" height="40" rx="20" fill="#fff"/>')];
 L.lg_jauge_bout=[20,40,svg(20,40,'<path d="M20 0A20 20 0 0 0 20 40Z" fill="#fff"/>')];
+L.lg_inventaire=[1400,800,svg(1400,800,`<defs><clipPath id="c"><rect x="1" y="1" width="1398" height="798" rx="40"/></clipPath><pattern id="p" width="140" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="140" height="140" fill="#1A1A1D"/><rect width="70" height="140" fill="#1F1F23"/></pattern></defs><g clip-path="url(#c)"><rect width="1400" height="800" fill="url(#p)"/><rect width="1400" height="96" fill="#111113"/></g><rect x="1" y="1" width="1398" height="798" rx="40" fill="none" stroke="#3A3A3F" stroke-width="2"/>`)];
+L.lg_fond=[1920,1080,svg(1920,1080,`<defs><pattern id="p" width="140" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="140" height="140" fill="#1A1A1D"/><rect width="70" height="140" fill="#1F1F23"/></pattern></defs><rect width="1920" height="1080" fill="url(#p)"/>`)];
+L.lg_carte_haut=[365,400,svg(365,400,'<path d="M0 400V40A40 40 0 0 1 40 0H325A40 40 0 0 1 365 40V400Z" fill="#fff"/>')];
+L.lg_carte_bas=[365,84,svg(365,84,'<path d="M0 0H365V44A40 40 0 0 1 325 84H40A40 40 0 0 1 0 44Z" fill="#fff"/>')];
+L.lg_anneau_dresseur=[385,580,svg(385,580,'<rect width="385" height="580" rx="50" fill="#fff"/>')];
+L.lg_bulle_bord=[12,150,svg(12,150,'<path d="M12 2Q2 14 2 32V118Q2 136 12 148Z" fill="#fff"/>')];
+const pt={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+for(const n in pt)L['de_'+n]=[150,150,svg(150,150,`<rect x="4" y="8" width="142" height="138" rx="30" fill="#B9BCC6"/><rect x="4" y="3" width="142" height="134" rx="30" fill="#fff"/>`+pt[n].map(([x,y])=>`<circle cx="${75+x*38}" cy="${70+y*36}" r="${n==1?20:13}" fill="${n==1?'#EE4B4B':'#26262B'}"/>`).join(''))];
+const piece=x=>svg(150,150,`<circle cx="75" cy="78" r="70" fill="#B47A0A"/><circle cx="75" cy="73" r="70" fill="#F5B51B"/><circle cx="75" cy="73" r="58" fill="#FFD75E" stroke="#D6950A" stroke-width="4"/>${x}`);
+L.piece_face=[150,150,piece('<circle cx="75" cy="73" r="36" fill="#fff"/><path d="M39 73A36 36 0 0 1 111 73Z" fill="#EE4B4B"/><path d="M39 73H111" stroke="#7A4E00" stroke-width="7"/><circle cx="75" cy="73" r="36" fill="none" stroke="#7A4E00" stroke-width="6"/><circle cx="75" cy="73" r="11" fill="#fff" stroke="#7A4E00" stroke-width="6"/>')];
+L.piece_pile=[150,150,piece('<g fill="none" stroke="#B47A0A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M62 108V40H82A19 19 0 0 1 82 78H50M50 93H84"/></g>')];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:2});for(const k in L){const[w,h,x]=L[k];await p.setViewportSize({width:w,height:h});await p.setContent('<body style="margin:0;background:transparent"><div style="line-height:0">'+x+'</div>');await p.screenshot({path:k+'.png',omitBackground:true})}
 fs.writeFileSync('liste.json',JSON.stringify(Object.keys(L)));console.log(Object.keys(L).length);await b.close()})()
