@@ -43,8 +43,7 @@ B=None # sans fond (Habib, 24/12)
 for k,v in SP.items(): pose(v,B,pixel=k not in('sac','pokedex'),part=1. if k=='pc' else .94).save(ICI+f'sp_{k}.png')
 de=Image.open(ICI+'de_5.png').convert('RGBA'); pose(de.rotate(-12,expand=True,resample=Image.BICUBIC),B,pixel=False,part=.86).save(ICI+'sp_de.png')
 j=Image.open(H+'jeton_echange.png').convert('RGBA'); j=j.crop(j.getbbox()); pose(j,B,pixel=False,part=.8).save(ICI+'sp_echange.png')
-# grands ronds de l'Inventaire
-for n,(k,col) in dict(pokemon=('ball','#EE4B4B'),objets=('sac','#3DB86B'),incident=('malediction','#8C62D8'),rares=('masterball','#F5B51B')).items(): pose(SP[k],col,T=240,part=.6,pixel=k!='sac').save(ICI+f'spi_{n}.png')
+# grands ronds de l'Inventaire : voir inventaire.js
 # Pokémon : les sprites de Habib (dépôt pokemon-TTS-sprites, copiés en <numéro>.png dans argv[3]) ; ceux qui manquent
 # viennent de la même série (pokesprite, 7e génération, dessins identiques).
 import json

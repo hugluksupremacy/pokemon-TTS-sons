@@ -70,6 +70,7 @@ L.piece_pile=[150,150,piece('<g fill="none" stroke="#B47A0A" stroke-width="11" s
 // Un bouton affiche son logo en 48 : une image de 240 px était trop réduite par le jeu (bords en escalier).
 for(const k in L)if(k.startsWith('icr_')){const[n,c]=k.slice(4).split('_');L[k]=[60,60,rond(n,C[c],60)]}
 L.icg_retour_g=[120,120,rond('retour',C.g,120)];
+const inv=require('./inventaire.js');for(const[n,k,i]of[['objets','potion',0],['incident','fantome',0],['rares','rares',1]])L['spi_'+n]=[196,196,inv.rond(inv.D[k][i],inv.C[k],196)];
 // Marge transparente de 1 px : sans elle, le contour est coupé net au bord de l'image.
 for(const k in L)if(/^(bouton_|fenetre_|ic[rpg]_|lg_rond$|lg_ball$|lg_anneau$)/.test(k)){const[w,h,x]=L[k];L[k]=[w,h,x.replace(/^<svg ([^>]*)>/,`<svg $1 viewBox="${-w/(w-2)} ${-h/(h-2)} ${w*w/(w-2)} ${h*h/(h-2)}" preserveAspectRatio="none">`)]}
 (async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:2});for(const k in L){if(process.argv[2]&&!new RegExp(process.argv[2]).test(k))continue;const[w,h,x]=L[k];await p.setViewportSize({width:w,height:h});await p.setContent('<body style="margin:0;background:transparent"><div style="line-height:0">'+x+'</div>');await p.screenshot({path:k+'.png',omitBackground:true})}
