@@ -7,21 +7,23 @@ const bouton=(w,h,lip)=>{const r=(h-lip)/2;return svg(w,h,`<rect width="${w}" he
 const fenetre=(w,h)=>{const r=Math.min(30,h/2-1.25);return svg(w,h,`<defs><pattern id="p" width="140" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="140" height="140" fill="#18181B"/><rect width="70" height="140" fill="#1C1C20"/></pattern></defs><rect x="1.25" y="1.25" width="${w-2.5}" height="${h-2.5}" rx="${r}" fill="${h<140||w<400?'#1B1B1E':'url(#p)'}" fill-opacity=".97" stroke="#3A3A3F" stroke-width="1.8"/>`)};
 for(const s of Z.b){const[w,h]=s.split('x').map(Number);L['bouton_'+s]=[w,h,bouton(w,h,h<34?2:h<48?3:5)]}
 for(const s of Z.f){const[w,h]=s.split('x').map(Number);L['fenetre_'+s]=[w,h,fenetre(w,h)]}
+// Dessins Phosphor (MIT), plus doux que les anciens (Habib, 25/12)
+const G=(n,m='')=>`<g transform="${m}scale(.09375)">`+fs.readFileSync(__dirname+'/glyphes/'+n+'-fill.svg','utf8').match(/<path[^>]*>/g).join('')+'</g>';
 const I={
-pioche:c=>`<rect x="5" y="3" width="11" height="15" rx="2" transform="rotate(-8 10 10)"/><rect x="9" y="6" width="11" height="15" rx="2" stroke="${c}" stroke-width="1.6"/>`,
-sac:c=>`<path d="M8 8V6.5a4 4 0 0 1 8 0V8" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M4 9.5Q4 8 5.5 8h13Q20 8 20 9.5V18q0 3-3 3H7q-3 0-3-3Z"/><rect x="9" y="12.5" width="6" height="3.4" rx="1.2" fill="${c}"/>`,
-shop:c=>`<path d="M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13h14v8H5Z"/><rect x="9.5" y="15" width="5" height="6" fill="${c}"/>`,
+pioche:c=>`<rect x="4.200" y="3" width="11.500" height="15.500" rx="2.600" transform="rotate(-9 10 10.700)" fill-opacity=".72"/><rect x="8.600" y="5.600" width="12" height="16" rx="2.800" stroke="${c}" stroke-width="1.700"/>`,
+sac:c=>`<path d="M8.200 9V6.800a3.800 3.800 0 0 1 7.600 0V9" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round"/><path d="M6.300 8h11.400a2 2 0 0 1 2 1.800l1.100 8.900a2.700 2.700 0 0 1-2.700 3H5.900a2.700 2.700 0 0 1-2.700-3l1.100-8.900a2 2 0 0 1 2-1.800Z"/><path d="M4 13.300c4.500 2.200 11.500 2.200 16 0" fill="none" stroke="${c}" stroke-width="1.300"/><rect x="10" y="12.700" width="4" height="4" rx="1.400" fill="#fff" stroke="${c}" stroke-width="1.300"/>`,
+shop:c=>G('storefront'),
 ball:c=>`<circle cx="12" cy="12" r="9"/><path d="M3 12h18" stroke="${c}" stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" fill="#fff" stroke="${c}" stroke-width="2.2"/>`,
-feu:c=>`<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1-3-1-6 2-10.5Z"/>`,
-fuite:c=>`<path d="M13 4l8 8-8 8v-5H3V9h10Z"/>`,
-retour:c=>`<path d="M11 4l-8 8 8 8v-5h10V9H11Z"/>`,
-badge:c=>`<path d="M12 2l3 6 6.500 1-4.700 4.600 1.100 6.400L12 17l-5.900 3 1.100-6.400L2.500 9 9 8Z"/>`,
-eclair:c=>`<path d="M14 2L5 13h6l-2 9 10-12h-6Z"/>`,
-horloge:c=>`<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
-histo:c=>`<path d="M5 3h14v18H5Z"/><path d="M8 8h8M8 12h8M8 16h5" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+feu:c=>G('fire'),
+fuite:c=>G('arrow-fat-left','translate(24 0) scale(-1 1) '),
+retour:c=>G('arrow-fat-left'),
+badge:c=>G('star'),
+eclair:c=>G('lightning'),
+horloge:c=>G('clock'),
+histo:c=>`<rect x="4.500" y="2.500" width="15" height="19" rx="3"/><path d="M8.300 8h7.400M8.300 12h7.400M8.300 16h4.400" stroke="${c}" stroke-width="1.800" stroke-linecap="round"/>`,
 gear:c=>`<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="${c}"/>`,
 bulle:c=>`<path d="M4 4h16q2 0 2 2v9q0 2-2 2h-8l-5 5v-5H4q-2 0-2-2V6q0-2 2-2Z"/><path d="M7 8.500h10M7 12.500h6" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
-passer:c=>`<path d="M4 5l8 7-8 7ZM12 5l8 7-8 7Z"/>`,
+passer:c=>G('fast-forward'),
 piece:c=>`<circle cx="12" cy="12" r="9.500"/><path d="M9.500 17.500V6.800h3.700a3.100 3.100 0 0 1 0 6.200H8M8 15.500h5" fill="none" stroke="${c}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>`};
 Object.assign(I,{ // logos du combat (24/12) : courir et sacados = Material Design Icons (Apache 2.0), mains = Phosphor (MIT)
 courir:c=>`<path d="M16.5,5.5A2,2 0 0,0 18.5,3.5A2,2 0 0,0 16.5,1.5A2,2 0 0,0 14.5,3.5A2,2 0 0,0 16.5,5.5M12.9,19.4L13.9,15L16,17V23H18V15.5L15.9,13.5L16.5,10.5C17.89,12.09 19.89,13 22,13V11C20.24,11.03 18.6,10.11 17.7,8.6L16.7,7C16.34,6.4 15.7,6 15,6C14.7,6 14.5,6.1 14.2,6.1L9,8.3V13H11V9.6L12.8,8.9L11.2,17L6.3,16L5.9,18L12.9,19.4M4,9A1,1 0 0,1 3,8A1,1 0 0,1 4,7H7V9H4M5,5A1,1 0 0,1 4,4A1,1 0 0,1 5,3H10V5H5M3,13A1,1 0 0,1 2,12A1,1 0 0,1 3,11H7V13H3Z"/>`,
@@ -65,5 +67,10 @@ for(const n in pt)L['de_'+n]=[150,150,svg(150,150,`<rect x="4" y="8" width="142"
 const piece=x=>svg(150,150,`<circle cx="75" cy="78" r="70" fill="#B47A0A"/><circle cx="75" cy="73" r="70" fill="#F5B51B"/><circle cx="75" cy="73" r="58" fill="#FFD75E" stroke="#D6950A" stroke-width="4"/>${x}`);
 L.piece_face=[150,150,piece('<circle cx="75" cy="73" r="36" fill="#fff"/><path d="M39 73A36 36 0 0 1 111 73Z" fill="#EE4B4B"/><path d="M39 73H111" stroke="#7A4E00" stroke-width="7"/><circle cx="75" cy="73" r="36" fill="none" stroke="#7A4E00" stroke-width="6"/><circle cx="75" cy="73" r="11" fill="#fff" stroke="#7A4E00" stroke-width="6"/>')];
 L.piece_pile=[150,150,piece('<g fill="none" stroke="#B47A0A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M62 108V40H82A19 19 0 0 1 82 78H50M50 93H84"/></g>')];
+// Un bouton affiche son logo en 48 : une image de 240 px était trop réduite par le jeu (bords en escalier).
+for(const k in L)if(k.startsWith('icr_')){const[n,c]=k.slice(4).split('_');L[k]=[60,60,rond(n,C[c],60)]}
+L.icg_retour_g=[120,120,rond('retour',C.g,120)];
+// Marge transparente de 1 px : sans elle, le contour est coupé net au bord de l'image.
+for(const k in L)if(/^(bouton_|fenetre_|ic[rpg]_|lg_rond$|lg_ball$|lg_anneau$)/.test(k)){const[w,h,x]=L[k];L[k]=[w,h,x.replace(/^<svg ([^>]*)>/,`<svg $1 viewBox="${-w/(w-2)} ${-h/(h-2)} ${w*w/(w-2)} ${h*h/(h-2)}" preserveAspectRatio="none">`)]}
 (async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:2});for(const k in L){if(process.argv[2]&&!new RegExp(process.argv[2]).test(k))continue;const[w,h,x]=L[k];await p.setViewportSize({width:w,height:h});await p.setContent('<body style="margin:0;background:transparent"><div style="line-height:0">'+x+'</div>');await p.screenshot({path:k+'.png',omitBackground:true})}
 fs.writeFileSync('liste.json',JSON.stringify(Object.keys(L)));console.log(Object.keys(L).length);await b.close()})()

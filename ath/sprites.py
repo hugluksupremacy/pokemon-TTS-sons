@@ -8,7 +8,7 @@ S=dict(corde='other-item/escape-rope',bottes='hold-item/heavy-duty-boots',epee='
  lettre='key-item/letter',piece='hold-item/amulet-coin',caisse='key-item/coin-case',badge='key-item/surge-badge',couronne='hold-item/kings-rock',carton='hold-item/red-card',journal='key-item/journal',
  potion='medicine/potion',superpotion='medicine/super-potion',hyperpotion='medicine/hyper-potion',potionmax='medicine/max-potion',guerison='medicine/full-restore',rappel='medicine/revive',rappelmax='medicine/max-revive',
  repousse='other-item/repel',superrepousse='other-item/super-repel',maxrepousse='other-item/max-repel',bonbon='medicine/rare-candy',multiexp='key-item/exp-share',bicyclette='key-item/bicycle',
- cherchobjet='key-item/dowsing-machine',scope='key-item/silph-scope-gen3',canne='key-item/old-rod',supercanne='key-item/super-rod',megacanne='key-item/good-rod',pepite='valuable-item/nugget',pc='key-item/pokemon-box-link',
+ cherchobjet='key-item/dowsing-machine',scope='key-item/silph-scope-gen3',canne='key-item/old-rod',supercanne='key-item/super-rod',megacanne='key-item/good-rod',pepite='valuable-item/nugget',
  kanto='key-item/town-map',pierrefeu='evo-item/fire-stone',pierreeau='evo-item/water-stone',pierrefoudre='evo-item/thunder-stone',pierreplante='evo-item/leaf-stone',pierrelune='evo-item/moon-stone')
 def trouve(p):
     if os.path.exists(P+p+'.png'): return P+p+'.png'
@@ -27,7 +27,7 @@ def sac():
     for c in((0,0),(m.width-1,0),(0,m.height-1),(m.width-1,m.height-1),(m.width//2,2)): ImageDraw.floodfill(m,c,(255,0,255),thresh=70)
     a=Image.new('L',im.size,255); a.putdata([0 if (r>240 and g<30 and b>240) else 255 for r,g,b in m.getdata()])
     im=im.convert('RGBA'); im.putalpha(a.filter(ImageFilter.MinFilter(3))); return im.crop(im.getbbox())
-def pose(sp,disque,T=160,part=.70,pixel=True):
+def pose(sp,disque,T=84,part=.70,pixel=True):
     b=Image.new('RGBA',(T*2,T*2)); 
     if disque: ImageDraw.Draw(b).ellipse((2,2,T*2-3,T*2-3),fill=disque)
     b=b.resize((T,T),Image.LANCZOS); k=T*part/max(sp.size); 
@@ -35,10 +35,12 @@ def pose(sp,disque,T=160,part=.70,pixel=True):
     else: sp=sp.resize((round(sp.width*k),round(sp.height*k)),Image.LANCZOS)
     b.alpha_composite(sp,((T-sp.width)//2,(T-sp.height)//2)); return b
 SP={k:objet(trouve(v)) for k,v in S.items()}; SP['sac']=sac()
+SP['pc']=objet(ICI+'src_pc.png') # vrai PC de Rouge Feu (pret/pokefirered, image du décor)
+_p=Image.open(ICI+'src_pokedex.png').convert('RGBA'); SP['pokedex']=_p.crop(_p.getbbox()) # découpé dans la carte Pokédex de Habib
 for k in('Malediction','Interruption','Mesaventure'):
     im=Image.open(H+k+'.png').convert('RGBA'); SP[k.lower()]=im.crop(im.getbbox())
 B=None # sans fond (Habib, 24/12)
-for k,v in SP.items(): pose(v,B,pixel=k!='sac',part=.9).save(ICI+f'sp_{k}.png')
+for k,v in SP.items(): pose(v,B,pixel=k not in('sac','pokedex'),part=1. if k=='pc' else .94).save(ICI+f'sp_{k}.png')
 de=Image.open(ICI+'de_5.png').convert('RGBA'); pose(de.rotate(-12,expand=True,resample=Image.BICUBIC),B,pixel=False,part=.86).save(ICI+'sp_de.png')
 j=Image.open(H+'jeton_echange.png').convert('RGBA'); j=j.crop(j.getbbox()); pose(j,B,pixel=False,part=.8).save(ICI+'sp_echange.png')
 # grands ronds de l'Inventaire
