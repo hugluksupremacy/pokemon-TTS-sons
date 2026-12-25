@@ -9,7 +9,7 @@ S=dict(corde='other-item/escape-rope',bottes='hold-item/heavy-duty-boots',epee='
  potion='medicine/potion',superpotion='medicine/super-potion',hyperpotion='medicine/hyper-potion',potionmax='medicine/max-potion',guerison='medicine/full-restore',rappel='medicine/revive',rappelmax='medicine/max-revive',
  repousse='other-item/repel',superrepousse='other-item/super-repel',maxrepousse='other-item/max-repel',bonbon='medicine/rare-candy',multiexp='key-item/exp-share',bicyclette='key-item/bicycle',
  cherchobjet='key-item/dowsing-machine',scope='key-item/silph-scope-gen3',canne='key-item/old-rod',supercanne='key-item/super-rod',megacanne='key-item/good-rod',pepite='valuable-item/nugget',
- kanto='key-item/town-map',pierrefeu='evo-item/fire-stone',pierreeau='evo-item/water-stone',pierrefoudre='evo-item/thunder-stone',pierreplante='evo-item/leaf-stone',pierrelune='evo-item/moon-stone')
+ pension='key-item/mystery-egg',kanto='key-item/town-map',pierrefeu='evo-item/fire-stone',pierreeau='evo-item/water-stone',pierrefoudre='evo-item/thunder-stone',pierreplante='evo-item/leaf-stone',pierrelune='evo-item/moon-stone')
 def trouve(p):
     if os.path.exists(P+p+'.png'): return P+p+'.png'
     b=os.path.basename(p)+'.png'
