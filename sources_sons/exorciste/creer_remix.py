@@ -167,7 +167,8 @@ def rms(b): return np.sqrt(np.mean(b**2))
 def niv(b,db): return b*10**(db/20)/rms(b)
 BRG,FLG,ALG=.61,.205,.24
 GHG,CLG,CHG=1.,.1,.1
-GHG=(.25 if AIGU else .20)/np.sqrt(np.mean(gh[int((T0+6*B)*SR):int((T0+7.5*B)*SR)]**2));CLG=.13/np.sqrt(np.mean(clo[int((T0+6*B)*SR):int((T0+7*B)*SR)]**2));CHG=.09/np.sqrt(np.mean(cho[int((T0+3*B)*SR):int((T0+6*B)*SR)]**2))
+RIRE=False   # Habib, 28/12 : plus de rire
+GHG=RIRE*(.25 if AIGU else .20)/np.sqrt(np.mean(gh[int((T0+6*B)*SR):int((T0+7.5*B)*SR)]**2));CLG=.13/np.sqrt(np.mean(clo[int((T0+6*B)*SR):int((T0+7*B)*SR)]**2));CHG=.09/np.sqrt(np.mean(cho[int((T0+3*B)*SR):int((T0+6*B)*SR)]**2))
 VOG=.20/np.sqrt(np.mean(vol[int((T0+3*B)*SR):int((T0+6*B)*SR)]**2))
 mus=niv(orig,-17)+niv(ba,-19.5)+niv(gt,-22.5)+niv(echo(ar,B*.75,.35),-26)+niv(ld,-32)+br*BRG+reverb(gh,2.2,.26)*GHG+reverb(clo,2.5,.3)*CLG+cho*CHG+echo(fl,S*3,.25)*FLG+reverb(vol,2.2,.3)*VOG
 y=mus*side[:,None]+niv(dr,-17.5)
